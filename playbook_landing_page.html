@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Faceless AI Video Channel Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-dark:#10131a;
+    --panel:#1a2030;
+    --panel-2:#212840;
+    --bg-light:#f6f3ee;
+    --ink:#eae7e0;
+    --ink-dim:#a8adba;
+    --ink-dark:#181b22;
+    --ink-dark-dim:#5b5f6b;
+    --gold:#c9860e;
+    --gold-light:#f0b429;
+    --line:#2a3145;
+    --line-light:#e2ddd2;
+    --good:#3fae6a;
+    --bad:#c65b4e;
+    --radius:2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'IBM Plex Sans', system-ui, sans-serif;
+    background:var(--bg-light);
+    color:var(--ink-dark);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace; letter-spacing:.04em;}
+  .display{font-family:'Space Grotesk', sans-serif;}
+  a{color:inherit;}
+  img,svg{display:block; max-width:100%;}
+  .wrap{max-width:960px; margin:0 auto; padding:0 24px;}
+  .wrap-narrow{max-width:760px; margin:0 auto; padding:0 24px;}
+
+  /* ===== EYEBROW ===== */
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{content:""; width:20px; height:1px; background:var(--gold);}
+
+  /* ===== HERO ===== */
+  .hero{
+    background:
+      radial-gradient(1100px 500px at 15% -10%, rgba(240,180,41,0.10), transparent 60%),
+      var(--bg-dark);
+    color:var(--ink);
+    padding:96px 0 72px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero .wrap{display:grid; gap:40px;}
+  .hero h1{
+    font-size:clamp(34px, 5.2vw, 58px);
+    line-height:1.06;
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 .accent{color:var(--gold-light);}
+  .hero .sub{
+    margin-top:20px;
+    font-size:18px;
+    color:var(--ink-dim);
+    max-width:540px;
+  }
+  .cta-row{margin-top:32px; display:flex; align-items:center; gap:18px; flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;
+    letter-spacing:.03em;
+    padding:15px 28px;
+    border-radius:var(--radius);
+    border:1px solid transparent;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    text-decoration:none;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--gold); color:#191100; font-weight:600;}
+  .btn-primary:hover{background:var(--gold-light);}
+  .btn-ghost{border-color:var(--line); color:var(--ink-dim);}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold-light);}
+  .trust{
+    margin-top:14px;
+    font-size:13px;
+    color:var(--ink-dim);
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  /* ===== PIPELINE SIGNATURE ===== */
+  .pipeline{
+    display:flex;
+    align-items:center;
+    overflow-x:auto;
+    padding:8px 2px 4px;
+    gap:0;
+  }
+  .pnode{
+    display:flex; flex-direction:column; align-items:center;
+    min-width:104px;
+    opacity:0;
+    animation:nodeIn .5s ease forwards;
+  }
+  .pnode:nth-child(1){animation-delay:.05s;}
+  .pnode:nth-child(3){animation-delay:.25s;}
+  .pnode:nth-child(5){animation-delay:.45s;}
+  .pnode:nth-child(7){animation-delay:.65s;}
+  .pnode:nth-child(9){animation-delay:.85s;}
+  .pnode:nth-child(11){animation-delay:1.05s;}
+  @keyframes nodeIn{ to{opacity:1;} }
+  .pdot{
+    width:44px; height:44px; border-radius:50%;
+    border:1.5px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--gold-light);
+    background:var(--panel);
+    flex-shrink:0;
+  }
+  .plabel{margin-top:10px; font-size:12px; color:var(--ink-dim); text-align:center; font-family:'IBM Plex Mono', monospace;}
+  .pline{
+    flex:0 0 40px; height:1px; background:linear-gradient(90deg, var(--gold), var(--line));
+    opacity:0; animation:lineIn .4s ease forwards;
+  }
+  .pline:nth-child(2){animation-delay:.15s;}
+  .pline:nth-child(4){animation-delay:.35s;}
+  .pline:nth-child(6){animation-delay:.55s;}
+  .pline:nth-child(8){animation-delay:.75s;}
+  .pline:nth-child(10){animation-delay:.95s;}
+  @keyframes lineIn{ to{opacity:1;} }
+
+  /* ===== SECTION GENERIC ===== */
+  section{padding:76px 0;}
+  h2{
+    font-size:clamp(26px,3.4vw,36px);
+    font-weight:700;
+    letter-spacing:-0.01em;
+    max-width:620px;
+  }
+  .section-head{margin-bottom:44px;}
+  .lead{font-size:17px; color:var(--ink-dark-dim); max-width:600px; margin-top:14px;}
+
+  /* ===== PROBLEM LOG ===== */
+  .problem{background:#fff; border-top:1px solid var(--line-light); border-bottom:1px solid var(--line-light);}
+  .log{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;
+    background:var(--bg-dark);
+    color:var(--ink);
+    border-radius:var(--radius);
+    padding:26px 28px;
+    max-width:640px;
+  }
+  .log .line{padding:7px 0; border-bottom:1px dashed var(--line); display:flex; gap:12px;}
+  .log .line:last-child{border-bottom:none;}
+  .log .tag{color:var(--bad); flex-shrink:0;}
+
+  /* ===== REFRAME ===== */
+  .reframe{background:var(--bg-dark); color:var(--ink);}
+  .reframe h2{color:var(--ink);}
+  .reframe .lead{color:var(--ink-dim);}
+  .reframe blockquote{
+    margin-top:32px;
+    font-family:'Space Grotesk', sans-serif;
+    font-size:clamp(20px,2.6vw,26px);
+    font-weight:600;
+    line-height:1.4;
+    max-width:640px;
+    border-left:2px solid var(--gold);
+    padding-left:24px;
+  }
+
+  /* ===== SYSTEM GRID ===== */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:1px;
+    background:var(--line-light);
+    border:1px solid var(--line-light);
+    margin-top:8px;
+  }
+  .card{background:#fff; padding:28px;}
+  .card .num{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--gold); margin-bottom:10px;}
+  .card h3{font-size:17px; font-weight:600; margin-bottom:8px;}
+  .card p{font-size:14.5px; color:var(--ink-dark-dim);}
+
+  /* ===== BONUS STRIP ===== */
+  .bonus-strip{background:var(--panel); color:var(--ink); border-radius:var(--radius); padding:36px; margin-top:56px;}
+  .bonus-strip .eyebrow{color:var(--gold-light);}
+  .bonus-strip .eyebrow::before{background:var(--gold-light);}
+  .bonus-list{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:20px; margin-top:24px;}
+  .bonus-item{display:flex; gap:12px; align-items:flex-start;}
+  .bonus-icon{
+    width:30px; height:30px; flex-shrink:0; border-radius:50%;
+    background:rgba(240,180,41,0.12); color:var(--gold-light);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace; font-size:13px;
+  }
+  .bonus-item h4{font-size:14.5px; font-weight:600;}
+  .bonus-item p{font-size:13px; color:var(--ink-dim); margin-top:3px;}
+
+  /* ===== EXAMPLES ===== */
+  .examples{background:#fff;}
+  .ex-scroll{display:flex; gap:16px; overflow-x:auto; padding-bottom:8px; margin-top:8px;}
+  .ex-card{
+    min-width:220px; flex-shrink:0;
+    border:1px solid var(--line-light); border-radius:var(--radius);
+    padding:22px;
+  }
+  .ex-card .tag{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--gold); text-transform:uppercase; letter-spacing:.08em;}
+  .ex-card h4{font-size:15.5px; font-weight:600; margin:10px 0 8px; line-height:1.35;}
+  .ex-card p{font-size:13.5px; color:var(--ink-dark-dim); font-style:italic;}
+
+  /* ===== PRICING ===== */
+  .pricing{background:var(--bg-dark); color:var(--ink);}
+  .pricing h2{color:var(--ink);}
+  table{width:100%; border-collapse:collapse; margin-top:36px; font-size:14.5px;}
+  th, td{text-align:left; padding:14px 16px; border-bottom:1px solid var(--line);}
+  thead th{font-family:'IBM Plex Mono', monospace; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-dim); font-weight:500;}
+  th:nth-child(2), th:nth-child(3), td:nth-child(2), td:nth-child(3){text-align:center; width:120px;}
+  .yes{color:var(--good); font-weight:600;}
+  .no{color:var(--ink-dim);}
+  .price-cell{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:16px;}
+  .price-highlight{color:var(--gold-light);}
+  .pricing-cta{text-align:center; margin-top:44px;}
+
+  /* ===== RAZORPAY BUTTON OVERRIDE ===== */
+  .rzp-wrap{display:inline-flex; flex-direction:column; align-items:center;}
+  .rzp-wrap form{display:inline-block;}
+  .razorpay-payment-button{
+    font-family:'IBM Plex Mono', monospace !important;
+    font-size:14px !important;
+    letter-spacing:.03em !important;
+    padding:15px 28px !important;
+    border-radius:2px !important;
+    border:1px solid transparent !important;
+    cursor:pointer !important;
+    background:var(--gold) !important;
+    color:#191100 !important;
+    font-weight:600 !important;
+    box-shadow:none !important;
+    transition:transform .15s ease, background .15s ease !important;
+  }
+  .razorpay-payment-button:hover{
+    background:var(--gold-light) !important;
+    transform:translateY(-1px);
+  }
+
+  /* ===== FAQ ===== */
+  .faq{background:#fff;}
+  .faq-item{border-bottom:1px solid var(--line-light);}
+  .faq-q{
+    width:100%; text-align:left; background:none; border:none; cursor:pointer;
+    padding:20px 0; display:flex; justify-content:space-between; align-items:center;
+    font-size:16px; font-weight:600; font-family:'IBM Plex Sans', sans-serif; color:var(--ink-dark);
+  }
+  .faq-q .plus{font-family:'IBM Plex Mono', monospace; color:var(--gold); font-size:18px; transition:transform .2s ease; flex-shrink:0; margin-left:16px;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .25s ease;}
+  .faq-a p{padding-bottom:20px; font-size:14.5px; color:var(--ink-dark-dim); max-width:600px;}
+
+  /* ===== FINAL CTA ===== */
+  .final{
+    background:linear-gradient(180deg, var(--bg-dark), #05070c);
+    color:var(--ink); text-align:center; padding:96px 0;
+  }
+  .final h2{margin:0 auto; color:var(--ink); font-size:clamp(28px,4vw,40px);}
+  .final .lead{margin:18px auto 36px; color:var(--ink-dim);}
+  .final .cta-row{justify-content:center;}
+
+  footer{background:#05070c; color:var(--ink-dim); text-align:center; padding:32px 0; font-size:12.5px; font-family:'IBM Plex Mono', monospace;}
+
+  @media (max-width:640px){
+    .grid{grid-template-columns:1fr;}
+    section{padding:56px 0;}
+    .hero{padding:72px 0 56px;}
+    table{font-size:13px;}
+    th,td{padding:10px 8px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">the faceless ai video channel playbook</div>
+    <h1>Build an AI content channel <span class="accent">without the guesswork.</span></h1>
+    <p class="sub">The exact prompt rules, production pipeline, and templates used to run a real AI-generated content channel — packaged so you can skip weeks of trial and error.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#pricing">Get the Playbook — ₹2,999</a>
+      <a class="btn btn-ghost" href="optin_page.html">Get the free preview</a>
+    </div>
+    <div class="trust">INSTANT DOWNLOAD · PDF / WORD · LIFETIME ACCESS</div>
+
+    <div class="pipeline" aria-hidden="true">
+      <div class="pnode"><div class="pdot">1</div><div class="plabel">Script</div></div>
+      <div class="pline"></div>
+      <div class="pnode"><div class="pdot">2</div><div class="plabel">Voice</div></div>
+      <div class="pline"></div>
+      <div class="pnode"><div class="pdot">3</div><div class="plabel">Visuals</div></div>
+      <div class="pline"></div>
+      <div class="pnode"><div class="pdot">4</div><div class="plabel">Edit</div></div>
+      <div class="pline"></div>
+      <div class="pnode"><div class="pdot">5</div><div class="plabel">Caption</div></div>
+      <div class="pline"></div>
+      <div class="pnode"><div class="pdot">6</div><div class="plabel">Post</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" style="color:var(--bad);">if this sounds familiar</div>
+      <h2>Most channels stall for the same six reasons.</h2>
+    </div>
+    <div class="log">
+      <div class="line"><span class="tag">✕</span> Half of every AI generation batch comes out unusable</div>
+      <div class="line"><span class="tag">✕</span> Voiceovers sound flat, rushed, or robotic</div>
+      <div class="line"><span class="tag">✕</span> A post gets flagged and you're not sure why</div>
+      <div class="line"><span class="tag">✕</span> Reach is fine, but nobody comments or follows</div>
+      <div class="line"><span class="tag">✕</span> You post three times, then go quiet for two weeks</div>
+      <div class="line"><span class="tag">✕</span> Every post feels like starting from a blank page</div>
+    </div>
+  </div>
+</section>
+
+<!-- REFRAME -->
+<section class="reframe">
+  <div class="wrap">
+    <div class="eyebrow">what's actually missing</div>
+    <h2>It's not the tools. It's the pipeline connecting them.</h2>
+    <p class="lead">ChatGPT, ElevenLabs, Google Flow, Canva, CapCut — all one search away. What separates a channel that runs like clockwork from one that stalls out is whether you have a repeatable system linking them together.</p>
+    <blockquote>This Playbook documents that system — from real production experience, not theory.</blockquote>
+  </div>
+</section>
+
+<!-- WHAT'S INSIDE -->
+<section class="inside">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">what's inside</div>
+      <h2>The complete system, start to finish.</h2>
+      <p class="lead">Six core sections covering the entire process — from picking your tools to publishing on a schedule you can actually sustain.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>The 4-layer tool framework</h3>
+        <p>Know exactly what each tool's job is, so you stop switching apps and start producing.</p>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>The 5 prompt rules</h3>
+        <p>The structural rules that prevent garbled, flagged, or unusable AI generations.</p>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>The 6-step production pipeline</h3>
+        <p>Script to published post, as a repeatable assembly line — not a creative free-for-all.</p>
+      </div>
+      <div class="card">
+        <div class="num">04</div>
+        <h3>The hook & caption formula</h3>
+        <p>A 4-part structure built to drive comments and follows, not just passive views.</p>
+      </div>
+      <div class="card">
+        <div class="num">05</div>
+        <h3>Mistakes & policy traps</h3>
+        <p>The specific errors that get content flagged — and how to avoid them entirely.</p>
+      </div>
+      <div class="card">
+        <div class="num">06</div>
+        <h3>The consistency system</h3>
+        <p>Alternate reach-driver and engagement-driver posts to keep production sustainable.</p>
+      </div>
+    </div>
+
+    <div class="bonus-strip">
+      <div class="eyebrow">included free with the playbook</div>
+      <h3 class="display" style="font-size:22px; font-weight:600;">5 bonus resources — ready to use on day one</h3>
+      <div class="bonus-list">
+        <div class="bonus-item">
+          <div class="bonus-icon">✎</div>
+          <div><h4>Script templates</h4><p>3 fill-in-the-blank formats for common post types.</p></div>
+        </div>
+        <div class="bonus-item">
+          <div class="bonus-icon">◆</div>
+          <div><h4>50-hook swipe file</h4><p>Categorized openers you can adapt to any topic.</p></div>
+        </div>
+        <div class="bonus-item">
+          <div class="bonus-icon">✉</div>
+          <div><h4>Caption template library</h4><p>5 ready-to-fill structures matched to post type.</p></div>
+        </div>
+        <div class="bonus-item">
+          <div class="bonus-icon">▶</div>
+          <div><h4>Prompt starter library</h4><p>Structural prompts for clean, reliable visual generation.</p></div>
+        </div>
+        <div class="bonus-item">
+          <div class="bonus-icon">▦</div>
+          <div><h4>30-day content calendar</h4><p>A ready-to-follow posting rhythm with built-in batch days.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXAMPLES -->
+<section class="examples">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">niche-agnostic</div>
+      <h2>The same system, five different niches.</h2>
+      <p class="lead">Worked examples show the pipeline adapting to different content types — the process stays constant, only the topic changes.</p>
+    </div>
+    <div class="ex-scroll">
+      <div class="ex-card"><div class="tag">Productivity</div><h4>The 2-minute rule for clearing a to-do list</h4><p>"You don't need a better planner. You need this one rule."</p></div>
+      <div class="ex-card"><div class="tag">Cooking</div><h4>Why your pasta water should taste like the sea</h4><p>"You've been salting your pasta water wrong this whole time."</p></div>
+      <div class="ex-card"><div class="tag">Mindset</div><h4>The discipline myth</h4><p>"Discipline isn't the thing you're missing. This is."</p></div>
+      <div class="ex-card"><div class="tag">Finance</div><h4>The 24-hour rule that stops impulse spending</h4><p>"This one rule saved me more than any budgeting app."</p></div>
+      <div class="ex-card"><div class="tag">History</div><h4>The map error that started a 100-year border dispute</h4><p>"A cartographer's mistake changed a border for a century."</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">pricing</div>
+      <h2>One guide. Everything included.</h2>
+    </div>
+    <table>
+      <thead>
+        <tr><th>What you get</th><th>Free preview</th><th>Full Playbook</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>5 prompt rules</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td>6-step production pipeline</td><td class="no">—</td><td class="yes">✓</td></tr>
+        <tr><td>Hook & caption formula</td><td class="no">—</td><td class="yes">✓</td></tr>
+        <tr><td>5 worked examples</td><td class="no">—</td><td class="yes">✓</td></tr>
+        <tr><td>Script templates</td><td class="no">—</td><td class="yes">✓</td></tr>
+        <tr><td>50-hook swipe file</td><td class="no">—</td><td class="yes">✓</td></tr>
+        <tr><td>Caption template library</td><td class="no">—</td><td class="yes">✓</td></tr>
+        <tr><td>Prompt starter library</td><td class="no">—</td><td class="yes">✓</td></tr>
+        <tr><td>30-day content calendar</td><td class="no">—</td><td class="yes">✓</td></tr>
+        <tr><td>Troubleshooting FAQ</td><td class="no">—</td><td class="yes">✓</td></tr>
+        <tr><td class="mono" style="color:var(--ink-dim);">Price</td><td class="price-cell">Free</td><td class="price-cell price-highlight">₹2,999</td></tr>
+      </tbody>
+    </table>
+    <div class="pricing-cta">
+      <div class="rzp-wrap">
+        <form>
+          <script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_TFW5mFNxJQ9G82" async></script>
+        </form>
+      </div>
+      <div class="trust">Or start with the <a href="optin_page.html" style="color:var(--gold-light); text-decoration:underline;">free 5-rule preview</a> first</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="wrap-narrow">
+    <div class="section-head">
+      <div class="eyebrow">questions</div>
+      <h2>Before you buy</h2>
+    </div>
+    <div id="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">Is this a course or a video series?<span class="plus">+</span></button>
+        <div class="faq-a"><p>No — it's a written guide (PDF/Word), designed so you can reference it quickly while you work, not sit through hours of video.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do I need to already know AI tools to use this?<span class="plus">+</span></button>
+        <div class="faq-a"><p>No. The framework works whether you're starting from zero or already have a channel and want a better system.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Will this work for my niche?<span class="plus">+</span></button>
+        <div class="faq-a"><p>The system is niche-agnostic — the guide includes worked examples across 5 different content categories showing how the same pipeline adapts.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What if I already have the free preview?<span class="plus">+</span></button>
+        <div class="faq-a"><p>The free preview covers the 5 prompt rules only. The full Playbook includes the complete pipeline, formulas, and all 5 bonus resources.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is there a refund policy?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Because this is an instant-download digital product, we're unable to offer refunds once the file has been downloaded or accessed. If you haven't downloaded the file yet and something's wrong with your order (duplicate payment, wrong item, payment error), reach out within 48 hours of purchase and we'll sort it out. We stand behind the content — if something inside doesn't match what's described on this page, contact us and we'll make it right.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <h2>You don't need more AI tools.<br>You need the system that connects them.</h2>
+    <p class="lead">Get the complete Playbook — pipeline, formulas, and 5 bonus resources — for a one-time ₹2,999.</p>
+    <div class="cta-row">
+      <div class="rzp-wrap">
+        <form>
+          <script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_TFW5mFNxJQ9G82" async></script>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© THE FACELESS AI VIDEO CHANNEL PLAYBOOK — ALL RIGHTS RESERVED</footer>
+
+<script>
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const answer = item.querySelector('.faq-a');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(el => {
+        el.classList.remove('open');
+        el.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

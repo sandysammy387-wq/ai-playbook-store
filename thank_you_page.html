@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Free Guide Is Ready</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-dark:#10131a; --panel:#1a2030; --ink:#eae7e0; --ink-dim:#a8adba;
+    --gold:#c9860e; --gold-light:#f0b429; --line:#2a3145; --good:#3fae6a; --radius:2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'IBM Plex Sans', system-ui, sans-serif;
+    background:
+      radial-gradient(1100px 500px at 15% -10%, rgba(240,180,41,0.10), transparent 60%),
+      var(--bg-dark);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    padding:32px 20px;
+    text-align:center;
+    line-height:1.55;
+  }
+  .card{max-width:560px; width:100%;}
+  .check{
+    width:56px; height:56px; border-radius:50%; border:1.5px solid var(--good);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 24px;
+    color:var(--good); font-size:26px; font-family:'IBM Plex Mono', monospace;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--gold-light); margin-bottom:16px;
+  }
+  h1{font-family:'Space Grotesk', sans-serif; font-size:clamp(28px,4.5vw,38px); font-weight:700; line-height:1.15;}
+  .sub{margin-top:16px; font-size:16px; color:var(--ink-dim); max-width:440px; margin-left:auto; margin-right:auto;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; margin-top:32px;
+    font-family:'IBM Plex Mono', monospace; font-size:14px; letter-spacing:.03em;
+    padding:16px 30px; border-radius:var(--radius); text-decoration:none;
+    background:var(--gold); color:#191100; font-weight:600;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn:hover{background:var(--gold-light); transform:translateY(-1px);}
+  .upsell{
+    margin-top:56px; padding-top:40px; border-top:1px solid var(--line);
+  }
+  .upsell p.eyebrow{color:var(--ink-dim);}
+  .upsell h2{font-family:'Space Grotesk', sans-serif; font-size:22px; font-weight:600;}
+  .upsell p.desc{margin-top:10px; font-size:14.5px; color:var(--ink-dim); max-width:420px; margin-left:auto; margin-right:auto;}
+  .btn-ghost{
+    display:inline-flex; margin-top:20px; font-family:'IBM Plex Mono', monospace; font-size:13.5px;
+    padding:13px 24px; border-radius:var(--radius); border:1px solid var(--line); color:var(--ink-dim);
+    text-decoration:none; transition:border-color .15s ease, color .15s ease;
+  }
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold-light);}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="check">✓</div>
+  <div class="eyebrow">you're all set</div>
+  <h1>Your free guide is ready to download.</h1>
+  <p class="sub">Click below to get your copy of "5 Prompt Rules for Faceless AI Video Channels." It's yours to keep — no strings attached.</p>
+
+  <!--
+    SETUP NOTE FOR SANDY:
+    Replace the href below with a direct link to the hosted PDF.
+    Easiest option: upload 5_Prompt_Rules_FREE_Lead_Magnet.pdf to Google Drive,
+    set sharing to "Anyone with the link", then use that link here.
+  -->
+  <a class="btn" href="REPLACE_WITH_YOUR_PDF_LINK" download>Download Your Free Guide →</a>
+
+  <div class="upsell">
+    <p class="eyebrow mono">want the full system?</p>
+    <h2>This was just the prompt rules.</h2>
+    <p class="desc">The full Playbook adds the complete production pipeline, caption formulas, 5 worked examples, and 5 bonus resources — script templates, a 50-hook swipe file, and a 30-day content calendar.</p>
+    <!-- SETUP NOTE: point this back to your main landing page URL -->
+    <a class="btn-ghost" href="REPLACE_WITH_LANDING_PAGE_URL">See the full Playbook →</a>
+  </div>
+</div>
+
+</body>
+</html>

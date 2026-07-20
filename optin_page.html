@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Guide — 5 Prompt Rules for Faceless AI Video Channels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-dark:#10131a; --panel:#1a2030; --ink:#eae7e0; --ink-dim:#a8adba;
+    --gold:#c9860e; --gold-light:#f0b429; --line:#2a3145; --bad:#c65b4e; --radius:2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'IBM Plex Sans', system-ui, sans-serif;
+    background:
+      radial-gradient(1100px 500px at 15% -10%, rgba(240,180,41,0.10), transparent 60%),
+      var(--bg-dark);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    padding:32px 20px;
+    line-height:1.55;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace; letter-spacing:.04em;}
+  .card{max-width:520px; width:100%;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--gold-light);
+    display:flex; align-items:center; gap:10px; margin-bottom:20px;
+  }
+  .eyebrow::before{content:""; width:20px; height:1px; background:var(--gold-light);}
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:clamp(30px,5vw,42px); font-weight:700; line-height:1.12; letter-spacing:-0.01em;
+  }
+  h1 .accent{color:var(--gold-light);}
+  .sub{margin-top:18px; font-size:16.5px; color:var(--ink-dim);}
+  .checklist{margin-top:28px; display:flex; flex-direction:column; gap:12px;}
+  .checklist div{display:flex; gap:10px; font-size:14.5px; color:var(--ink-dim);}
+  .checklist span.mark{color:var(--gold-light); flex-shrink:0;}
+  form{margin-top:34px; display:flex; flex-direction:column; gap:14px;}
+  input[type="email"], input[type="text"]{
+    width:100%; padding:15px 16px; background:var(--panel); border:1px solid var(--line);
+    border-radius:var(--radius); color:var(--ink); font-family:'IBM Plex Sans', sans-serif; font-size:15px;
+  }
+  input::placeholder{color:#6b7182;}
+  input:focus{outline:none; border-color:var(--gold);}
+  button{
+    font-family:'IBM Plex Mono', monospace; font-size:14px; letter-spacing:.03em;
+    padding:16px 28px; border-radius:var(--radius); border:none; cursor:pointer;
+    background:var(--gold); color:#191100; font-weight:600;
+    transition:transform .15s ease, background .15s ease;
+  }
+  button:hover{background:var(--gold-light); transform:translateY(-1px);}
+  .trust{margin-top:14px; font-size:12.5px; color:#6b7182; font-family:'IBM Plex Mono', monospace; text-align:center;}
+  .error{display:none; color:var(--bad); font-size:13px; margin-top:-4px;}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="eyebrow">free preview</div>
+  <h1>5 prompt rules that stop AI video from getting <span class="accent">flagged or garbled.</span></h1>
+  <p class="sub">A free preview from The Faceless AI Video Channel Playbook. Get the exact prompt structure rules in under 3 minutes — delivered straight to your inbox.</p>
+
+  <div class="checklist">
+    <div><span class="mark">→</span> Why most AI video generations come out unusable</div>
+    <div><span class="mark">→</span> The one rule that prevents policy flags</div>
+    <div><span class="mark">→</span> Why on-screen text should never be in your prompt</div>
+  </div>
+
+  <!--
+    SETUP NOTE FOR SANDY:
+    1. Create a free form at https://formspree.io (sign up, create new form)
+    2. Replace YOUR_FORM_ID below with the ID Formspree gives you
+    3. In Formspree settings, set the "Redirect URL" to your hosted thank-you.html page
+       (or leave default — Formspree shows its own thank-you screen if you skip this)
+  -->
+  <form id="lead-form" action="https://formspree.io/f/mwvgblqr" method="POST">
+    <input type="text" name="name" placeholder="First name" required>
+    <input type="email" name="email" placeholder="Email address" required>
+    <input type="hidden" name="_subject" value="New free guide signup — Faceless AI Playbook">
+    <button type="submit" id="submit-btn">Send Me The Free Guide →</button>
+  </form>
+  <div class="trust">NO SPAM · ONE FOLLOW-UP EMAIL · UNSUBSCRIBE ANYTIME</div>
+</div>
+
+<script>
+  // SETUP NOTE: once thank_you_page.html is hosted, update the redirect URL below.
+  const THANK_YOU_URL = "thank_you_page.html";
+
+  const form = document.getElementById("lead-form");
+  const btn = document.getElementById("submit-btn");
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { "Accept": "application/json" }
+      });
+
+      if (response.ok) {
+        window.location.href = THANK_YOU_URL;
+      } else {
+        btn.disabled = false;
+        btn.textContent = "Send Me The Free Guide →";
+        alert("Something went wrong — please try again.");
+      }
+    } catch (error) {
+      btn.disabled = false;
+      btn.textContent = "Send Me The Free Guide →";
+      alert("Something went wrong — please check your connection and try again.");
+    }
+  });
+</script>
+
+</body>
+</html>
