@@ -5,14 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Faceless AI Video Channel Playbook</title>
 
-<!--
-  META PIXEL SETUP (for Instagram/Facebook ads):
-  1. Get your Pixel ID from Meta Events Manager (business.facebook.com/events_manager)
-  2. Replace YOUR_PIXEL_ID below with your actual ID
-  3. Uncomment the script block
-  Until then, this is inactive and won't affect the page.
--->
-<!--
+<!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -22,11 +15,13 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', 'YOUR_PIXEL_ID');
+fbq('init', '3586352834845603');
 fbq('track', 'PageView');
 </script>
--->
-
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=3586352834845603&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -565,5 +560,15 @@ fbq('track', 'PageView');
   });
 </script>
 
+<script>
+  // Track when someone clicks the Razorpay buy button (fires even though the button is injected dynamically by Razorpay's script)
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.classList && e.target.classList.contains('razorpay-payment-button')) {
+      if (typeof fbq !== 'undefined') {
+        fbq('track', 'InitiateCheckout', { value: 2999, currency: 'INR' });
+      }
+    }
+  });
+</script>
 </body>
 </html>
