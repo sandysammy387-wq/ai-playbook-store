@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Successful — Thank You</title>
+<style>
+  body{font-family:'IBM Plex Sans', sans-serif; background:#10131a; color:#eae7e0; min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:32px 20px;}
+  .card{max-width:520px;}
+  h1{font-family:'Space Grotesk', sans-serif; font-size:32px; margin-bottom:16px;}
+  p{color:#a8adba; margin-bottom:24px;}
+  .btn{display:inline-flex; padding:16px 30px; background:#c9860e; color:#191100; border-radius:2px; text-decoration:none; font-weight:600;}
+</style>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3586352834845603');
+fbq('track', 'PageView');
+fbq('track', 'Purchase', {value: 2999, currency: 'INR'});
+</script>
+<!-- End Meta Pixel Code -->
+
+</head>
+<body>
+<div class="card">
+  <h1>Payment Successful 🎉</h1>
+  <p>Thank you for buying The Faceless AI Video Channel Playbook. Check your email for the download link and access instructions.</p>
+  <a class="btn" href="https://sandysammy387-wq.github.io/ai-playbook-store/">Back to homepage →</a>
+</div>
+</body>
+</html>
